@@ -1,0 +1,125 @@
+{
+  "name": "crystal",
+  "displayName": "CRYSTAL",
+  "description": "Small, deliberate AI help for Python: finish the line, explain the error. You write the code.",
+  "version": "0.2.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Education"
+  ],
+  "activationEvents": [
+    "onLanguage:python"
+  ],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test out/test/*.test.js",
+    "package": "npx @vscode/vsce package"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "crystal.openPanel",
+        "title": "CRYSTAL: Open Controls"
+      },
+      {
+        "command": "crystal.setApiKey",
+        "title": "CRYSTAL: Set Groq API Key"
+      },
+      {
+        "command": "crystal.toggle",
+        "title": "CRYSTAL: Toggle On/Off"
+      },
+      {
+        "command": "crystal.resetToday",
+        "title": "CRYSTAL: Reset Today's Counter"
+      }
+    ],
+    "configuration": {
+      "title": "CRYSTAL",
+      "properties": {
+        "crystal.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Turn suggestions on or off."
+        },
+        "crystal.assistLevel": {
+          "type": "string",
+          "enum": [
+            "syntax",
+            "line",
+            "block"
+          ],
+          "default": "line",
+          "enumDescriptions": [
+            "Finish only the syntax you are in the middle of (a bracket, a keyword, the rest of a call). One short line at most.",
+            "Finish the rest of the current line. Never more than one line.",
+            "Finish the current statement, up to 5 lines. Never whole functions."
+          ],
+          "description": "How much CRYSTAL is allowed to write for you."
+        },
+        "crystal.hintOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "When explaining an error, show only the explanation and never the corrected code."
+        },
+        "crystal.dailyLimit": {
+          "type": "number",
+          "default": 0,
+          "minimum": 0,
+          "description": "Stop suggesting after this many accepted suggestions in a day. 0 means no limit."
+        },
+        "crystal.model": {
+          "type": "string",
+          "default": "openai/gpt-oss-20b",
+          "description": "Model name sent to the API."
+        },
+        "crystal.reasoningEffort": {
+          "type": "string",
+          "default": "low",
+          "description": "Sent as reasoning_effort. gpt-oss models take low/medium/high; qwen models also take none. Leave empty to omit."
+        },
+        "crystal.baseUrl": {
+          "type": "string",
+          "default": "https://api.groq.com/openai/v1",
+          "description": "Any OpenAI-compatible chat completions endpoint (for example a local Ollama at http://localhost:11434/v1)."
+        },
+        "crystal.debounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "description": "Wait this long after you stop typing before asking for a suggestion."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "crystal",
+          "title": "CRYSTAL",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "crystal": [
+        {
+          "type": "webview",
+          "id": "crystal.panel",
+          "name": "Controls"
+        }
+      ]
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
